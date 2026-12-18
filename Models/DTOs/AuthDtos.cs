@@ -4,8 +4,26 @@ namespace jumball.Models.DTOs;
 
 public record RegisterRequestDto(string FullName, string EmailOrPhone, string Password);
 
+public record LoginRequestDto(string EmailOrPhone, string Password);
+
 public record OtpRequestDto(string EmailOrPhone, string OtpCode);
 
+public record PasswordResetRequestDto(string EmailOrPhone, string NewPassword);
+
+
+
+
+public record UpdateProfileRequestDto(
+    string FullName,
+    string Email,
+    string? Phone,
+    IFormFile? ProfileImage, // Image optional hai
+    string? Country,
+    string? SkillLevel,
+    string? Position,
+    string? StyleOfPlay,
+    string? WorldCup
+);
 
 // UserDto ke andar hi ek static method bana dein:
 public record UserDto(
@@ -39,5 +57,6 @@ public record UserDto(
 
 public record AuthResponseDto(
     string Token,
-    UserDto User
+    UserDto User,
+    AllMasterDataDto? Lists = null
 );

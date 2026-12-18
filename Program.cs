@@ -35,8 +35,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             OnTokenValidated = async context =>
             {
                 var dbFactory = context.HttpContext.RequestServices.GetRequiredService<IDbConnectionFactory>();
-                var userIdStr = context.Principal?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-                var tokenStamp = context.Principal?.FindFirst("SecurityStamp")?.Value;
+                var userIdStr = context.Principal?.FindFirst("id")?.Value;
+                var tokenStamp = context.Principal?.FindFirst("security_stamp")?.Value;
 
                 if (!int.TryParse(userIdStr, out int userId) || string.IsNullOrEmpty(tokenStamp))
                 {
@@ -70,6 +70,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 
 app.UseAuthentication(); // <-- Authorization se pehle hona zaroori hai
 app.UseAuthorization();

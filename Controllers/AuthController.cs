@@ -1,7 +1,10 @@
 
 
+using jumball.Extensions;
+using jumball.Models.Common;
 using jumball.Models.DTOs;
 using jumball.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace jumball.Controllers;
@@ -30,4 +33,33 @@ public class AuthController : ControllerBase
         var result = await _authService.RegisterVerifyOtpAsync(request);
         return StatusCode(result.StatusCode, result);
     }
+
+    [HttpPost("login")]
+    public async Task<IActionResult> Login([FromBody] LoginRequestDto request)
+    {
+        var result = await _authService.LoginAsync(request);
+        return StatusCode(result.StatusCode, result);
+    }
+
+    [HttpPost("send-otp")]
+    public async Task<IActionResult> SendOtp([FromBody] OtpRequestDto request)
+    {
+        var result = await _authService.SendOtpAsync(request);
+        return StatusCode(result.StatusCode, result);
+    }
+
+    [HttpPost("verify-otp")]
+    public async Task<IActionResult> OtpVerify([FromBody] OtpRequestDto request)
+    {
+        var result = await _authService.OtpVerifyAsync(request.EmailOrPhone, request.OtpCode);
+        return StatusCode(result.StatusCode, result);
+    }
+
+    [HttpPost("password-reset")]
+    public async Task<IActionResult> PasswordReset([FromBody] PasswordResetRequestDto request)
+    {
+        var result = await _authService.PasswordResetAsync(request);
+        return StatusCode(result.StatusCode, result);
+    }
+
 }
