@@ -23,4 +23,11 @@ public class AuthController : ControllerBase
         var result = await _authService.RegisterAsync(request);
         return StatusCode(result.StatusCode, result);
     }
+
+    [HttpPost("register/verify-otp")]
+    public async Task<IActionResult> RegisterVerifyOtp([FromBody] OtpRequestDto request)
+    {
+        var result = await _authService.RegisterVerifyOtpAsync(request);
+        return StatusCode(result.StatusCode, result);
+    }
 }

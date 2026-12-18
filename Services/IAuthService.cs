@@ -6,5 +6,5 @@ namespace jumball.Services;
 public interface IAuthService
 {
     Task<ApiResponse<string>> RegisterAsync(RegisterRequestDto request);
-
+    Task<ApiResponse<AuthResponseDto>> RegisterVerifyOtpAsync(OtpRequestDto request);
 }

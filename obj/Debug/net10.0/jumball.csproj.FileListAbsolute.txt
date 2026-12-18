@@ -42,3 +42,5 @@ D:\DotNetProjects\jumball\obj\Debug\net10.0\refint\jumball.dll
 D:\DotNetProjects\jumball\obj\Debug\net10.0\jumball.pdb
 D:\DotNetProjects\jumball\obj\Debug\net10.0\jumball.genruntimeconfig.cache
 D:\DotNetProjects\jumball\obj\Debug\net10.0\ref\jumball.dll
+D:\DotNetProjects\jumball\obj\Debug\net10.0\jumball.sourcelink.json
+D:\DotNetProjects\jumball\bin\Debug\net10.0\appsettings.example.json

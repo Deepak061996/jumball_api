@@ -59,3 +59,18 @@ BEGIN
     SET OtpCode = p_OtpCode, OtpExpiryTime = p_OtpExpiryTime
     WHERE Id = p_UserId;
 END$$
+
+
+-- 5. Register User OTP Verification (Update IsVerify)
+DROP PROCEDURE IF EXISTS `sp_RegisterUserOtp`$$
+CREATE PROCEDURE `sp_RegisterUserOtp`(
+    IN p_UserId INT,
+    IN p_OtpCode VARCHAR(10),
+    IN p_SecurityStamp VARCHAR(100)
+)
+BEGIN
+    UPDATE Users
+    SET IsVerify = 1, OtpCode = NULL, OtpExpiryTime = NULL,
+     SecurityStamp = p_SecurityStamp
+    WHERE Id = p_UserId AND OtpCode = p_OtpCode;
+END$$
