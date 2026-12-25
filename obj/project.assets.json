@@ -504,19 +504,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\User\\.nuget\\packages\\": {}
+    "/Users/deepakagrahari/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\DotNetProjects\\jumball\\jumball.csproj",
+      "projectUniqueName": "/Users/deepakagrahari/api_project/jumball_api/jumball.csproj",
       "projectName": "jumball",
-      "projectPath": "D:\\DotNetProjects\\jumball\\jumball.csproj",
-      "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "D:\\DotNetProjects\\jumball\\obj\\",
+      "projectPath": "/Users/deepakagrahari/api_project/jumball_api/jumball.csproj",
+      "packagesPath": "/Users/deepakagrahari/.nuget/packages/",
+      "outputPath": "/Users/deepakagrahari/api_project/jumball_api/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "/Users/deepakagrahari/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -588,7 +588,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.405/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

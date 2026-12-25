@@ -4,6 +4,7 @@ using Dapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using jumball.Data;
+using jumball.Models.Common;
 using jumball.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 // 1. Services Register Karein (DI Container)
 builder.Services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IPlayerService, PlayerService>();
 
 // 2. JWT Authentication Setup (Single-Device SecurityStamp check ke saath)
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
@@ -54,6 +56,20 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 {
                     context.Fail("Session expired. Another login detected on a different device.");
                 }
+            },
+            OnChallenge = async context =>
+            {
+                context.HandleResponse();
+                context.Response.StatusCode = 401;
+                context.Response.ContentType = "application/json";
+
+                var message = context.AuthenticateFailure is SecurityTokenExpiredException
+                    ? "Token expired. Please login again."
+                    : context.AuthenticateFailure?.Message
+                      ?? "Unauthorized. Invalid or missing token.";
+
+                var response = ApiResponse<string>.ErrorResponse(message, 401);
+                await context.Response.WriteAsJsonAsync(response);
             }
         };
     });
@@ -72,7 +88,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-app.UseAuthentication(); // <-- Authorization se pehle hona zaroori hai
+app.UseAuthentication();  
 app.UseAuthorization();
 
 app.MapControllers();

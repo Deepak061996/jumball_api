@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("jumball")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+02773078c12c25f497086484f93ff3cc9b4f23a6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b62df1865f00f4e69818049ecab6bd7b1ee28c0")]
 [assembly: System.Reflection.AssemblyProductAttribute("jumball")]
 [assembly: System.Reflection.AssemblyTitleAttribute("jumball")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

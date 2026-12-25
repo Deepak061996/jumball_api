@@ -4,44 +4,77 @@ using jumball.Extensions;
 using jumball.Models.Common;
 using jumball.Services;
 using jumball.Models.DTOs;
+using System.Security.Claims;
 
 namespace jumball.Controllers;
 
 [Authorize]
 [ApiController]
-[Route("api/[controller]")] // Route: /api/profile
-public class ProfileController : ControllerBase
+[Route("api/players")]
+public class PlayerController : ControllerBase
 {
-    private readonly IAuthService _authService;
+    private readonly IPlayerService _playerService;
+    private const string AdminEmail = "admin@jumball.com";
 
-    public ProfileController(IAuthService authService)
+    public PlayerController(IPlayerService playerService)
     {
-        _authService = authService;
+        _playerService = playerService;
     }
 
-    [HttpGet]// GET /api/profile
-    public async Task<IActionResult> GetProfile()
+    // POST: /api/players/add-player
+    [HttpPost("add-player")]
+    public async Task<IActionResult> AddPlayer([FromForm] PlayerRequestDto request)
     {
-        var userId = User.GetUserId();
-        var userIdString = userId?.ToString();
-        if (userIdString == null)
-            return Unauthorized(ApiResponse<string>.ErrorResponse("Invalid token.", 401));
+        var email = User.FindFirst(ClaimTypes.Email)?.Value
+                    ?? User.FindFirst("email")?.Value;
 
-        var token = Request.GetBearerToken();
-        var result = await _authService.GetProfileAsync(userIdString, token);
+        if (!string.Equals(email, AdminEmail, StringComparison.OrdinalIgnoreCase))
+           return StatusCode(403, ApiResponse<string>.ErrorResponse("Access denied. Only admin can add players.", 403));
+
+
+        var result = await _playerService.AddPlayerAsync(request);
         return StatusCode(result.StatusCode, result);
     }
 
 
-    [HttpPut] // PUT /api/profile
-    public async Task<IActionResult> UpdateProfile([FromForm] UpdateProfileRequestDto request)
+    // PUT: /api/players/update-player/{playerID}
+    [HttpPut("update-player")]
+    public async Task<IActionResult> UpdatePlayer([FromForm] UpdatePlayerRequestDto request)
     {
-    var userId = User.GetUserId();
-    if (userId == null)
-        return Unauthorized(ApiResponse<string>.ErrorResponse("Invalid token.", 401));
+        var email = User.FindFirst(ClaimTypes.Email)?.Value
+                    ?? User.FindFirst("email")?.Value;  
+        if(!string.Equals(email, AdminEmail, StringComparison.OrdinalIgnoreCase))
+        return StatusCode(403, ApiResponse<string>.ErrorResponse("Access denied. Only admin can add players.", 403));
 
-    var token = Request.GetBearerToken();
-    var result = await _authService.UpdateProfileAsync(userId.Value, request, token);
-    return StatusCode(result.StatusCode, result);
+        var result = await _playerService.UpdatePlayerAsync(request);
+        return StatusCode(result.StatusCode,result);
     }
+
+    // GET: /api/players?page=1&limit=5&search=messi
+    [HttpGet]
+    public async Task<IActionResult> GetPlayers(
+    [FromQuery] int page = 1,
+    [FromQuery] int limit = 10,
+        [FromQuery] string? search = null)
+{
+    var result = await _playerService.GetPlayersPaginatedAsync(page, limit, search);
+    return StatusCode(result.StatusCode, result);
+}
+
+    // DELETE: /api/players/delete-player/1
+    [HttpDelete("delete-player/{id}")]
+    public async Task<IActionResult> DeletePlayer(int id)
+{
+    var email = User.FindFirst(ClaimTypes.Email)?.Value
+                ?? User.FindFirst("email")?.Value;
+
+    if (!string.Equals(email, AdminEmail, StringComparison.OrdinalIgnoreCase))
+    {
+        return StatusCode(403, ApiResponse<string>.ErrorResponse("Access denied. Only admin can delete players.", 403));
+    }
+
+    var result = await _playerService.DeletePlayerAsync(id);
+    return StatusCode(result.StatusCode, result);
+}
+
 }

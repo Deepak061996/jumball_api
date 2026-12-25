@@ -42,7 +42,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("send-otp")]
-    public async Task<IActionResult> SendOtp([FromBody] OtpRequestDto request)
+    public async Task<IActionResult> SendOtp([FromBody] SendOtpDto request)
     {
         var result = await _authService.SendOtpAsync(request);
         return StatusCode(result.StatusCode, result);

@@ -10,7 +10,7 @@ public interface IAuthService
     Task<ApiResponse<AuthResponseDto>> GetProfileAsync(string userId, string? token);
     Task<ApiResponse<AuthResponseDto>> LoginAsync(LoginRequestDto request);
 
-    Task<ApiResponse<string>> SendOtpAsync(OtpRequestDto request);
+    Task<ApiResponse<string>> SendOtpAsync(SendOtpDto request);
 
     Task<ApiResponse<string>> OtpVerifyAsync(string emailOrPhone, string otpCode);
 

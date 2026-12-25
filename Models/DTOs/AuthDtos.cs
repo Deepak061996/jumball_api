@@ -8,6 +8,8 @@ public record LoginRequestDto(string EmailOrPhone, string Password);
 
 public record OtpRequestDto(string EmailOrPhone, string OtpCode);
 
+public record SendOtpDto(string EmailOrPhone);
+
 public record PasswordResetRequestDto(string EmailOrPhone, string NewPassword);
 
 
